@@ -1,0 +1,461 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+
+/* Base */
+
+html {
+    scroll-behavior: smooth;
+    /* CSS-свойство, которое включает плавную анимацию прокрутки для всей веб-страницы или отдельного контейнера */
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.none {
+    display: none !important;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+
+}
+
+/* Header */
+
+.header {
+    position: relative;
+    /* чтобы он был родителем для абсолютно позиционированных элементов */
+    overflow: hidden;
+    /* прячет всё содержимое элемента, выходящее за его заданные границы; работает только на десктопе*/
+
+    padding-top: 80px;
+    padding-bottom: 80px;
+    border-bottom-right-radius: 100px;
+    /* background: #252525 linear-gradient(158deg, #2f2f2f 0%, #202020 100%); */
+    background: #000;
+    color: #fff;
+}
+
+.header .container {
+    position: relative;
+    z-index: 9;
+}
+
+.header-video {
+    position: absolute;
+    /* Элемент полностью исключается из общего потока документа. Его координаты задаются относительно ближайшего позиционированного родителя (у которого position не static) */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* видео внутри тега видео внутри контейнера заполняет всю площадь,
+    сохраняет пропорции, обрезает лишнее */
+    object-position: center;
+    /* указывает, что обрезать картинку нужно равномерно со всех сторон, оставляя центр кадра в фокусе. */
+
+    /* PS: оба свойства часто применяются вместе */
+
+    border-bottom-right-radius: 100px;
+    opacity: 0.7;
+}
+
+.header-row {
+    display: flex;
+    /* элементы будут отображаться по модели flexbox */
+    flex-direction: row;
+    /* по умолчанию для flexbox */
+    align-items: center;
+    column-gap: 60px;
+}
+
+.header-img {
+    border-radius: 80px;
+}
+
+.header-title {
+    margin-bottom: 10px;
+    font-weight: 700;
+    font-size: 60px;
+}
+
+.header-text {
+    margin-bottom: 20px;
+    font-weight: 300;
+    font-size: 26px;
+}
+
+.header-btns {
+    display: flex;
+    column-gap: 20px;
+}
+
+.btn {
+    height: 48px;
+    padding-top: 15px;
+    padding-left: 25px;
+    padding-right: 25px;
+    background-color: #000000;
+    border-radius: 8px;
+    color: #fff;
+    line-height: 1;
+    transition: all 0.2s ease-in;
+    /* плавность, когда что-то меняется */
+}
+
+.btn:hover {
+    background-color: #1782CF;
+    /* когда будет наводится курсор, цвет кнопки меняется */
+}
+
+.btn-outline {
+    height: 48px;
+    padding-top: 15px;
+    padding-left: 25px;
+    padding-right: 25px;
+    border: 1px solid #3B3B3B;
+    /* толщина прямая цвет раммки */
+    border-radius: 8px;
+    color: #fff;
+    line-height: 1;
+    transition: all 0.2s ease-in;
+}
+
+.btn-outline:hover {
+    border-color: #1782CF;
+}
+
+/* Portfolio */
+
+.portfolio {
+    padding: 80px 0;
+}
+
+.portfolio-title {
+    font-size: 52px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.projects {
+    display: flex;
+    flex-direction: column;
+    row-gap: 70px;
+    align-items: center;
+}
+
+.project {
+    text-align: center;
+}
+
+.project-img {
+    margin-bottom: 30px;
+    border-radius: 30px;
+    transition: opacity 0.2s ease-in;
+    /* плавный переход */
+}
+
+.project-img:hover {
+    /* срабатывает, когда пользователь наводит курсор мыши на элемент. */
+    opacity: 0.8;
+}
+
+.project-title {
+    font-size: 22px;
+}
+
+.project-title a {
+    color: #000000;
+    text-decoration: underline;
+}
+
+/* Контакты */
+
+.contacts {
+    padding: 80px 0;
+    background-color: #252525;
+    border-top-left-radius: 100px;
+    color: #fff;
+}
+
+.contacts-title {
+    text-align: center;
+    margin-bottom: 65px;
+    font-size: 52px;
+    font-weight: 700;
+}
+
+.messengers {
+    display: flex;
+    column-gap: 30px;
+    flex-wrap: wrap;
+    /* элементы автоматически переносятся на следующую строку, если им не хватает места. */
+    row-gap: 30px;
+}
+
+.messenger {
+    flex-grow: 1;
+    /* свободное пространство в контейнере будет равномерно распределено между всеми элементами */
+    /* это flex свойство относится к верхнему flex контейнеру */
+
+    /* этот блок для элементов внутри  */
+    display: flex;
+    /* flex-direction: row; по умолчанию */
+    column-gap: 15px;
+    align-items: center;
+
+    border-radius: 20px;
+    border: 1px solid #363636;
+    /* толщина, прямая, цвет раммки */
+    padding: 46px 20px;
+    color: #fff;
+    font-size: 20px;
+    transition: background-color 0.2s ease-in;
+}
+
+.messenger:hover {
+    /* срабатывает, когда пользователь наводит курсор мыши на элемент. */
+    background-color: #1E1E1E;
+}
+
+/* Footer  */
+
+.footer {
+    background-color: #1E1E1E;
+    padding: 30px 0;
+    color: #5D5D5D;
+}
+
+.footer a {
+    color: #5886A8;
+}
+
+.footer-inner {
+    font-size: 14px;
+    text-align: center;
+}
+
+.footer-inner p+p {
+    margin-top: 15px;
+}
+
+/* Inner page  */
+
+.inner-page {
+    padding: 80px 0 40px;
+    /* вверх / право лево / низ  */
+}
+
+.inner-page-details {
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+    align-items: center;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.inner-page-title {
+    font-size: 52px;
+    font-weight: 700;
+}
+
+.inner-page-text {
+    max-width: 570px;
+
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+
+    color: #555555;
+    font-size: 16px;
+    /* по умолчанию и можно не указывать */
+    line-height: 1.5;
+}
+
+.inner-page-link {
+    color: #000;
+}
+
+.inner-page-link a {
+    color: #000;
+    text-decoration: underline;
+}
+
+.inner-page-img {
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 40px;
+}
+
+.inner-page-backlink {
+    max-width: 770px;
+    background-color: #F1F1F1;
+    margin: 0 auto;
+    padding: 30px;
+
+    text-align: center;
+    color: #000;
+    font-weight: 400;
+    /* по умолчанию  и можно не указывать*/
+
+    display: flex;
+    column-gap: 10px;
+    align-items: center;
+    justify-content: center;
+
+    transition: all 0.2s ease-in;
+}
+
+.inner-page-backlink:hover {
+    background-color: #dbdbdb;
+}
+
+/* Travel agency page */
+
+.travel_agency-page {
+    padding: 80px 0 40px;
+}
+
+.travel_agency-page-details {
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+    align-items: center;
+    margin-bottom: 40px;
+    text-align: center;
+    /* выравнивает сам текст внутри этих блоков, а не сами блоки */
+}
+
+.travel_agency-page-title {
+    font-size: 52px;
+    color: #000;
+    font-weight: 700;
+}
+
+.travel_agency-page-text {
+    max-width: 570px;
+
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+
+    color: #555555;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.travel_agency-page-link {
+    color: #000;
+}
+
+.travel_agency-page-link a {
+    color: #000;
+    text-decoration: underline;
+}
+
+.travel_agency-page-img {
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 40px;
+}
+
+.travel_agency-page-backlink {
+    max-width: 770px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: #F1F1F1;
+
+    display: flex;
+    column-gap: 10px;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    font-size: 16px;
+    font-weight: 400;
+    color: #000;
+
+    transition: background-color 0.2s ease-in;
+}
+
+.travel_agency-page-backlink:hover {
+    background-color: #dfdddd;
+}
+
+/* Residential complex page */
+
+.residential_complex-page {
+    padding: 80px 0 40px;
+}
+
+.residential_complex-page-details {
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+    margin-bottom: 40px;
+    align-items: center;
+    text-align: center;
+}
+
+.residential_complex-page-title {
+    font-size: 52px;
+    font-weight: 700;
+    color: #000;
+}
+
+.residential_complex-page-text {
+    max-width: 570px;
+
+    display: flex;
+    flex-direction: column;
+    row-gap: 25px;
+
+    color: #555555;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.residential_complex-page-link {
+    color: #000;
+}
+
+.residential_complex-page-link a {
+    color: #000;
+    text-decoration: underline;
+}
+
+.residential_complex-page-img {
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 40px;
+}
+
+.residential_complex-page-backlink {
+    max-width: 770px;
+    background-color: #F1F1F1;
+    margin: 0 auto;
+    padding: 30px;
+    text-align: center;
+    color: #000;
+    font-size: 16px;
+    font-weight: 400;
+
+    display: flex;
+    column-gap: 10px;
+    justify-content: center;
+    align-items: center;
+
+    transition: all 0.2s ease-in;
+}
+
+.residential_complex-page-backlink:hover {
+    background-color: #dfdddd;
+}
